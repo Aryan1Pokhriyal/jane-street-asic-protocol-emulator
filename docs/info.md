@@ -1,20 +1,15 @@
 <!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
+This file is used to generate your project datasheet.
 -->
 
 ## How it works
 
-Explain how your project works
+A programmable protocol emulator: a small CPU-style core with an instruction set for reading pins, writing pins, counting cycles and shifting data, so protocols such as UART, SPI and I2C can be implemented in firmware instead of fixed logic. (Work in progress.)
 
 ## How to test
 
-Explain how to use your project
+Load a program into the instruction memory from the host, release reset, and observe the output pins. Test programs and an assembler will be provided in this repository. (Work in progress.)
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+None required yet. A USB-UART adapter or logic analyzer is useful for checking waveforms.
