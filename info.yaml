@@ -18,14 +18,15 @@ project:
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
+    - "pemu_core.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "IN0"
-  ui[1]: "IN1"
-  ui[2]: "IN2"
+  ui[0]: "HOST_SCK"
+  ui[1]: "HOST_CS_N"
+  ui[2]: "HOST_MOSI"
   ui[3]: "IN3"
   ui[4]: "IN4"
   ui[5]: "IN5"
@@ -40,7 +41,7 @@ pinout:
   uo[4]: "OUT4"
   uo[5]: "OUT5"
   uo[6]: "OUT6"
-  uo[7]: "OUT7"
+  uo[7]: "HOST_MISO"
 
   # Bidirectional pins
   uio[0]: "IO0"
