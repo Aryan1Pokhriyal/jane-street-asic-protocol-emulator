@@ -1,0 +1,18 @@
+[tasks]
+aw2
+aw3
+
+[options]
+mode prove
+depth 14
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal pemu_core.v
+aw3: chparam -set AW 3 pemu_fifo
+prep -top pemu_fifo
+
+[files]
+../src/pemu_core.v

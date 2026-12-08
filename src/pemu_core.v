@@ -38,6 +38,52 @@ module pemu_fifo #(
       if (pop && !empty) rp <= rp + 1'b1;
     end
   end
+
+`ifdef FORMAL
+  // ---- formal properties (SymbiYosys; see formal/fifo.sby) ----
+  reg f_past_valid;
+  initial f_past_valid = 1'b0;
+  always @(posedge clk) f_past_valid <= 1'b1;
+  always @* if (!f_past_valid) assume (rst);        // design starts in reset
+
+  wire [AW:0] f_occ  = wp - rp;
+  wire        f_push = push && !full;
+  wire        f_pop  = pop && !empty;
+
+  always @* if (f_past_valid) begin
+    assert (f_occ <= (1 << AW));                    // never over capacity
+    assert (empty == (f_occ == 0));
+    assert (full  == (f_occ == (1 << AW)));
+    assert (!(empty && full));
+  end
+
+  always @(posedge clk) if (f_past_valid && $past(f_past_valid)) begin
+    if ($past(rst)) assert (empty);
+    else if ($past(f_push) && !$past(f_pop)) assert (f_occ == $past(f_occ) + 1);
+    else if (!$past(f_push) && $past(f_pop)) assert (f_occ == $past(f_occ) - 1);
+    else assert (f_occ == $past(f_occ));            // push+pop, or ignored ops
+  end
+
+  // data integrity: one tracked word goes in and must come out unchanged, in order
+  (* anyconst *) reg [AW:0]  f_idx;
+  (* anyconst *) reg [W-1:0] f_val;
+  reg f_in;
+  initial f_in = 1'b0;
+  always @(posedge clk) begin
+    if (rst) f_in <= 1'b0;
+    else begin
+      if (f_push && wp == f_idx) f_in <= 1'b1;
+      if (f_pop && rp == f_idx) f_in <= 1'b0;
+    end
+  end
+  always @* if (f_push && wp == f_idx) assume (din == f_val);
+  wire [AW:0] f_off = f_idx - rp;
+  always @* if (f_past_valid && f_in) begin
+    assert (f_off < f_occ);                         // tracked word is inside the occupied region
+    assert (mem[f_idx[AW-1:0]] == f_val);           // and is still stored intact
+  end
+  always @* if (f_past_valid && f_in && !empty && rp == f_idx) assert (dout == f_val);
+`endif
 endmodule
 
 

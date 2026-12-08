@@ -11,7 +11,7 @@ project:
   tiles: "8x4"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2, 8x2, 3x4, 4x4, 5x4, 6x4 or 8x4
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  top_module:  "tt_um_aryan1pokhriyal_pemu"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
@@ -19,6 +19,7 @@ project:
   source_files:
     - "project.v"
     - "pemu_core.v"
+    - "pemu_capture.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
@@ -27,31 +28,31 @@ pinout:
   ui[0]: "HOST_SCK"
   ui[1]: "HOST_CS_N"
   ui[2]: "HOST_MOSI"
-  ui[3]: "IN3"
-  ui[4]: "IN4"
-  ui[5]: "IN5"
-  ui[6]: "IN6"
-  ui[7]: "IN7"
+  ui[3]: "PIN_IN3"
+  ui[4]: "PIN_IN4"
+  ui[5]: "PIN_IN5"
+  ui[6]: "PIN_IN6"
+  ui[7]: "PIN_IN7"
 
   # Outputs
-  uo[0]: "OUT0"
-  uo[1]: "OUT1"
-  uo[2]: "OUT2"
-  uo[3]: "OUT3"
-  uo[4]: "OUT4"
-  uo[5]: "OUT5"
-  uo[6]: "OUT6"
+  uo[0]: "PIN_OUT0"
+  uo[1]: "PIN_OUT1"
+  uo[2]: "PIN_OUT2"
+  uo[3]: "PIN_OUT3"
+  uo[4]: "PIN_OUT4"
+  uo[5]: "PIN_OUT5"
+  uo[6]: "PIN_OUT6"
   uo[7]: "HOST_MISO"
 
   # Bidirectional pins
-  uio[0]: "IO0"
-  uio[1]: "IO1"
-  uio[2]: "IO2"
-  uio[3]: "IO3"
-  uio[4]: "IO4"
-  uio[5]: "IO5"
-  uio[6]: "IO6"
-  uio[7]: "IO7"
+  uio[0]: "PIN_IO8"
+  uio[1]: "PIN_IO9"
+  uio[2]: "PIN_IO10"
+  uio[3]: "PIN_IO11"
+  uio[4]: "PIN_IO12"
+  uio[5]: "PIN_IO13"
+  uio[6]: "PIN_IO14"
+  uio[7]: "PIN_IO15"
 
 # Do not change!
 yaml_version: 6
