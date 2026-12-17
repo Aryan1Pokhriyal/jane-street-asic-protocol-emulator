@@ -25,7 +25,7 @@ Capture unit: watches 8 consecutive input pins and records every change as a 16-
 
 Reset: everything is initialised by rst_n. Outputs idle high and bidirectional pins start as inputs. The instruction memory is not cleared by reset and must be reloaded after power-up.
 
-Tools: tools/pemu_asm.py assembles programs (see programs/*.asm for UART TX/RX, SPI master/slave and I2C write).
+Tools: tools/pemu_asm.py assembles programs. programs/*.asm has working examples for UART TX/RX, SPI master (modes 0-3) and slave, I2C write and read, and a JTAG bit-stream engine.
 
 ## How to test
 
